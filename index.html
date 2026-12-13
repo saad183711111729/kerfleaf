@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src data: blob: 'self'; media-src blob:; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="Design a numbered material fit comb with measured kerf, export true-scale SVG paths and record the winning slot in a CSV worksheet."
+    />
+    <title>Kerfleaf · Fabrication studio</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="common.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="10" fill="var(--accent)" />
+            <path
+              fill="none"
+              stroke="var(--on)"
+              stroke-width="2.6"
+              d="M8 8v20h20V8h-4v10h-4V8h-4v10h-4V8z"
+            /></svg
+          >Kerfleaf
+        </div>
+        <small>Fabrication studio &nbsp; / &nbsp; 1.0</small>
+      </header>
+      <div class="hero">
+        <h1>Find the fit before the full sheet.</h1>
+        <p>
+          Turn a thickness measurement into a family of test slots. Compare the
+          predicted openings, then record the slot that fits your material.
+        </p>
+      </div>
+      <div id="alert" role="alert"></div>
+      <noscript>Enable JavaScript to use this tool.</noscript>
+      <div class="grid">
+        <div class="stack panel">
+          <div class="split">
+            <h2>Comb settings</h2>
+            <span class="pill">mm</span>
+          </div>
+          <label
+            >Measured sheet thickness<input
+              id="thick"
+              type="number"
+              value="3"
+              step=".01"
+          /></label>
+          <div class="two">
+            <label
+              >Full kerf<input
+                type="number"
+                id="kerf"
+                value="0.16"
+                step=".01" /></label
+            ><label
+              >Fit step<input id="step" type="number" value="0.05" step=".01"
+            /></label>
+            <label
+              >Slots<select id="n">
+                <option>5</option>
+                <option>7</option>
+                <option selected>9</option>
+                <option>11</option>
+                <option>13</option>
+                <option>15</option>
+              </select></label
+            >
+            <label
+              >Slot depth<input id="depth" type="number" value="12" step="1"
+            /></label>
+          </div>
+          <details>
+            <summary>Estimate kerf from a test square</summary>
+            <p>
+              Measure the opening and its removed square along the same axis,
+              with compensation off.
+            </p>
+            <div class="two">
+              <label>Opening<input id="hole" type="number" step=".01" /></label
+              ><label>Square<input id="plug" type="number" step=".01" /></label>
+            </div>
+            <button id="measure">Use half the difference</button>
+          </details>
+          <label
+            ><input type="checkbox" id="labels" checked /> Include blue
+            engraving labels</label
+          >
+          <button class="primary" id="svg">Download SVG</button
+          ><small
+            >Check dimensions in your editor. Red is the outline. Blue text must
+            be assigned separately. Do not apply kerf correction twice.</small
+          >
+        </div>
+        <div class="stack">
+          <div class="panel stack">
+            <div class="split">
+              <h2>Geometry preview</h2>
+              <small id="size"></small>
+            </div>
+            <div id="drawing"></div>
+            <div class="stats" id="stats"></div>
+          </div>
+          <div class="panel stack">
+            <div class="split">
+              <h2>Test worksheet</h2>
+              <button id="csv">Save CSV</button>
+            </div>
+            <p>Select the best physical fit to mark it in your worksheet.</p>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Best</th>
+                    <th>Slot</th>
+                    <th>Drawn</th>
+                    <th>Predicted</th>
+                    <th>Clearance</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span>Runs on your device · No uploads or analytics</span
+        ><span>Foldframe &nbsp; / &nbsp; MIT</span>
+      </footer>
+    </main>
+  </body>
+</html>
